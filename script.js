@@ -17,10 +17,12 @@ function inputNumber(value) {
 
     if (waitingForNumber) {
         current = value;
+        if (repeatNumber !== null) {
+            firstNumber = null;
+            operator = null;
+            repeatNumber = null;
+        }
         waitingForNumber = false;
-        operator = null;
-        firstNumber = null;
-        repeatNumber = null;
     } else if (current === "0") {
         current = value;
     } else if (current.length < 15) {
@@ -35,10 +37,12 @@ function inputDecimal() {
 
     if (waitingForNumber) {
         current = "0.";
+        if (repeatNumber !== null) {
+            firstNumber = null;
+            operator = null;
+            repeatNumber = null;
+        }
         waitingForNumber = false;
-        operator = null;
-        firstNumber = null;
-        repeatNumber = null;
     } else if (!current.includes(".")) {
         current += ".";
     }
